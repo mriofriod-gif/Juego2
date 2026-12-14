@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>El Juego — Fundamentos de Python</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="red-flash" id="red-flash" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="masthead">
+      <div class="brand-mark">PY<span>_</span></div>
+      <div class="heading">
+        <p class="eyebrow">EXPEDIENTE 010 · LABORATORIO DE PROGRAMACIÓN</p>
+        <h1>EL JUEGO <span>PYTHON</span></h1>
+        <p class="subtitle">10 pruebas · 20 segundos · Una sola oportunidad</p>
+      </div>
+      <div class="alarm" aria-label="Alerta activa"><span></span> ALERTA</div>
+    </header>
+
+    <section id="start-screen" class="screen panel">
+      <div class="panel-top"><span>ARCHIVO DE EVALUACIÓN / PY-010</span><span class="live">● SISTEMA ACTIVO</span></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hazard">ATENCIÓN · LEE ANTES DE CONTINUAR</div>
+          <h2>¿ESTÁS<br><em>PREPARADO?</em></h2>
+          <p class="muted">Has sido seleccionado para una prueba de fundamentos de Python. Cada decisión cuenta. Responde antes de que el contador llegue a cero.</p>
+          <ul class="rules">
+            <li>10 preguntas de Python básico.</li>
+            <li>20 segundos para cada pregunta.</li>
+            <li>1 punto por respuesta correcta.</li>
+            <li>Una sola participación por navegador.</li>
+          </ul>
+        </div>
+        <figure class="image-frame hero-image">
+          <img src="profesor.jpg" alt="Profesor en un antiguo laboratorio con pizarras y engranajes">
+          <figcaption>SU EVALUADOR ESTÁ ESPERANDO</figcaption>
+        </figure>
+      </div>
+      <form id="student-form">
+        <div class="field">
+          <label for="student-name">IDENTIFICACIÓN — NOMBRE COMPLETO</label>
+          <input id="student-name" type="text" maxlength="80" placeholder="Escribe tu nombre y apellido" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="student-course">GRUPO — CURSO</label>
+          <input id="student-course" type="text" maxlength="50" placeholder="Ej. 2do Bachillerato Técnico B" required>
+        </div>
+        <button class="primary" type="submit">REGISTRARME Y CONTINUAR <span>▶</span></button>
+      </form>
+      <p id="attempt-warning" class="warning hidden"></p>
+      <div class="panel-bottom"><span>REGLA 01: NO HAY SEGUNDO INTENTO</span><span>PY.EXE</span></div>
+    </section>
+
+    <section id="intro-screen" class="screen panel hidden">
+      <div class="panel-top"><span>MENSAJE ENTRANTE</span><span class="live">● TRANSMISIÓN ACTIVA</span></div>
+      <div class="intro-grid">
+        <div>
+          <div class="tape">MENSAJE #001 / REPRODUCCIÓN</div>
+          <h2 class="big-message">QUIERO<br>JUGAR UN<br><em>JUEGO.</em></h2>
+          <p class="muted">Tu prueba está a punto de comenzar. Completa las instrucciones de código, identifica las sentencias correctas y demuestra lo que sabes.</p>
+          <button id="begin-quiz" class="primary" type="button">ACEPTO EL RETO <span>▶</span></button>
+        </div>
+        <figure class="image-frame">
+          <img src="televisor.jpg" alt="Televisor antiguo en un aula abandonada">
+          <figcaption>NO APARTES LA MIRADA</figcaption>
+        </figure>
+      </div>
+      <div class="panel-bottom"><span>EL TIEMPO COMIENZA AL INICIAR</span><span>00:20</span></div>
+    </section>
+
+    <section id="quiz-screen" class="screen panel hidden" aria-live="polite">
+      <div class="panel-top"><span>PRUEBA EN CURSO · PYTHON</span><span class="live">● EN VIVO</span></div>
+      <div class="quiz-meta">
+        <span id="question-counter">PREGUNTA 01 / 10</span>
+        <span class="timer"><span class="timer-dot"></span><span id="time-left">20</span> SEG</span>
+      </div>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+      <div class="question-layout">
+        <div class="question-main">
+          <div id="question-type" class="question-type">SELECCIÓN MÚLTIPLE</div>
+          <h2 id="question-text"></h2>
+          <pre id="code-block" class="code-block hidden"><code id="code-content"></code></pre>
+          <p id="question-instruction" class="instruction"></p>
+          <div id="answers" class="answers"></div>
+        </div>
+        <figure class="image-frame question-image">
+          <img src="grabadora.jpg" alt="Manos junto a una grabadora y un cronómetro">
+          <figcaption>EL TIEMPO NO SE DETIENE</figcaption>
+        </figure>
+      </div>
+      <p class="hint">SELECCIONA UNA OPCIÓN. SI EL TIEMPO TERMINA, LA PREGUNTA SE MARCARÁ COMO NO RESPONDIDA.</p>
+      <div class="panel-bottom"><span>UNA RESPUESTA · UN PUNTO</span><span>NO HAY RETORNO</span></div>
+    </section>
+
+    <section id="result-screen" class="screen panel hidden">
+      <div class="panel-top"><span>EXPEDIENTE CERRADO</span><span class="live">● FINALIZADO</span></div>
+      <div class="result-layout">
+        <div class="result-content">
+          <div class="stamp">PRUEBA<br>COMPLETADA</div>
+          <p class="eyebrow">REGISTRO DE RESULTADOS</p>
+          <h2>FIN DEL<br><em>JUEGO.</em></h2>
+          <div class="score-wrap"><strong id="final-score">0</strong><span>/ 10</span></div>
+          <p id="result-message" class="result-message"></p>
+        </div>
+        <figure class="image-frame result-image">
+          <img src="marioneta.jpg" alt="Marioneta de aspecto inquietante inspirada en el cine de terror">
+          <figcaption>EL RESULTADO HA SIDO REGISTRADO</figcaption>
+        </figure>
+      </div>
+      <div class="student-summary">
+        <div><span>ESTUDIANTE</span><strong id="result-name"></strong></div>
+        <div><span>CURSO</span><strong id="result-course"></strong></div>
+        <div><span>RESPUESTAS CORRECTAS</span><strong id="correct-count"></strong></div>
+        <div><span>INCORRECTAS O SIN RESPONDER</span><strong id="incorrect-count"></strong></div>
+      </div>
+      <p class="warning">Este intento ha sido registrado. No puedes volver a realizar la evaluación desde este navegador.</p>
+      <div class="panel-bottom"><span>EXPEDIENTE PY-010</span><span>FIN DE TRANSMISIÓN</span></div>
+    </section>
+
+    <footer>NO ES SOLO UN EXAMEN. ES TU PRIMER PASO EN PYTHON.</footer>
+  </main>
+  <script src="preguntas.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
